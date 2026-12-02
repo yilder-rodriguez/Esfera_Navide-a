@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Esfera Navideña ✦</title>
+  <meta name="description" content="Una esfera de nieve en 3D con una casa, una familia y un árbol de Navidad, en medio de una ciudad nevada. Hecha 100% con código." />
+  <meta name="theme-color" content="#02030a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <canvas id="lienzo"></canvas>
+
+  <!-- ============ INTRO ============ -->
+  <section id="intro" class="intro">
+    <div class="intro__nieve" aria-hidden="true"></div>
+    <div class="intro__contenido">
+      <p class="intro__codigo">&gt; navidad.exe --encender</p>
+      <h1 class="intro__titulo">Esfera<br /><em>Navideña</em></h1>
+      <p id="introFamilia" class="intro__familia">una Navidad hecha de código</p>
+
+      <div class="carga">
+        <div class="carga__pista"><div id="barra" class="carga__barra"></div></div>
+        <span id="porcentaje" class="carga__texto">0%</span>
+      </div>
+
+      <button id="btnEntrar" class="boton" type="button">✦ Encender la Navidad</button>
+      <p class="intro__tip">🎧 Con audífonos se siente mejor · 📱 En el celular, ¡agítalo!</p>
+    </div>
+  </section>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hud oculto">
+    <header class="hud__arriba">
+      <p id="cuenta" class="cuenta"></p>
+    </header>
+
+    <nav class="hud__abajo" aria-label="Controles">
+      <button id="btnAgitar" class="boton-hud" type="button"><span>❄️</span><small>Agitar</small></button>
+      <button id="btnCasa" class="boton-hud" type="button"><span>🏠</span><small>Casa</small></button>
+      <button id="btnCiudad" class="boton-hud" type="button"><span>🌆</span><small>Ciudad</small></button>
+      <button id="btnCodigo" class="boton-hud" type="button"><span>💻</span><small>Código</small></button>
+      <button id="btnFuegos" class="boton-hud" type="button"><span>🎆</span><small>Fuegos</small></button>
+      <button id="btnSonido" class="boton-hud" type="button"><span>🔊</span><small>Sonido</small></button>
+    </nav>
+    <p class="hud__ayuda">Arrastra para girar · pellizca para acercar · doble toque para agitar</p>
+  </div>
+
+  <div id="narrativa" class="narrativa"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

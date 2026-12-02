@@ -1,0 +1,130 @@
+/* =====================================================================
+   ESFERA NAVIDEÑA — estilos.css
+   ===================================================================== */
+:root {
+  --blanco: #f7f4ee;
+  --suave: rgba(247, 244, 238, .62);
+  --rojo: #e23b4e;
+  --verde: #2fbf6b;
+  --oro: #f3c86b;
+  --vidrio: rgba(10, 12, 24, .55);
+  --borde: rgba(255, 255, 255, .13);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --ui: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #02030a; color: var(--blanco); font-family: var(--ui); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.oculto { opacity: 0 !important; pointer-events: none !important; visibility: hidden; transition: opacity .8s var(--ease), visibility 0s .8s !important; }
+
+/* ===================== BOTÓN ===================== */
+.boton {
+  padding: 15px 28px; border-radius: 999px; font-weight: 600; letter-spacing: .02em;
+  background: linear-gradient(135deg, var(--rojo), #b3122a);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 12px 34px -8px rgba(226, 59, 78, .7);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), opacity .6s, translate .6s;
+}
+.boton:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 18px 44px -8px rgba(226, 59, 78, .9); }
+.boton:focus-visible, .boton-hud:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+
+/* ===================== INTRO ===================== */
+.intro {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(30, 20, 60, .55), rgba(2, 3, 10, .94) 70%);
+  transition: opacity 1.4s var(--ease), transform 1.8s var(--ease), filter 1.4s var(--ease);
+}
+.intro.saliendo { opacity: 0; transform: scale(1.2); filter: blur(10px); pointer-events: none; }
+.intro__contenido { position: relative; }
+.intro__codigo { font-family: var(--mono); font-size: .78rem; color: #7dffb0; text-shadow: 0 0 10px rgba(125,255,176,.5); animation: aparecer 1s var(--ease) both; }
+.intro__codigo::after { content: "▋"; margin-left: 4px; animation: parpadeo 1s steps(1) infinite; }
+.intro__titulo {
+  margin: 14px 0 8px; font-family: var(--serif); font-weight: 500; line-height: .95;
+  font-size: clamp(3.2rem, 13vw, 6.4rem); animation: aparecer 1.4s .15s var(--ease) both;
+}
+.intro__titulo em {
+  font-style: italic; font-weight: 600;
+  background: linear-gradient(100deg, var(--oro), #fff 35%, var(--rojo) 55%, var(--oro) 80%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brillo 6s linear infinite;
+}
+.intro__familia { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--suave); margin-bottom: 30px; animation: aparecer 1.4s .3s var(--ease) both; }
+.intro__tip { margin-top: 20px; font-size: .78rem; color: var(--suave); }
+
+.carga { display: flex; align-items: center; gap: 12px; width: min(280px, 80vw); margin: 0 auto 24px; transition: opacity .6s; }
+.carga__pista { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
+.carga__barra { height: 100%; background: linear-gradient(90deg, var(--verde), var(--oro), var(--rojo)); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.carga__texto { font-size: .75rem; color: var(--suave); min-width: 3ch; font-variant-numeric: tabular-nums; }
+#btnEntrar { opacity: 0; translate: 0 10px; pointer-events: none; }
+.intro.listo #btnEntrar { opacity: 1; translate: 0 0; pointer-events: auto; }
+.intro.listo .carga { opacity: 0; height: 0; margin: 0; overflow: hidden; }
+
+/* nieve de CSS en la intro */
+.intro__nieve {
+  position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background-image:
+    radial-gradient(2px 2px at 10% 10%, #fff, transparent), radial-gradient(2px 2px at 30% 60%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 30%, #fff, transparent), radial-gradient(2.5px 2.5px at 85% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 50% 90%, #fff, transparent), radial-gradient(2px 2px at 60% 15%, #fff, transparent);
+  background-size: 320px 320px;
+  animation: nevar 14s linear infinite;
+}
+@keyframes nevar { to { background-position: 60px 320px, -40px 320px, 30px 320px, -20px 320px, 50px 320px, -60px 320px; } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes brillo { to { background-position: -250% 0; } }
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+/* ===================== HUD ===================== */
+.hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; transition: opacity 1.2s var(--ease); }
+.hud > * { pointer-events: auto; }
+.hud__arriba { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+.cuenta {
+  padding: 9px 18px; border-radius: 999px; font-size: .82rem; letter-spacing: .02em;
+  background: var(--vidrio); border: 1px solid var(--borde); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font-variant-numeric: tabular-nums;
+}
+.cuenta b { color: var(--oro); font-weight: 600; }
+
+.hud__abajo {
+  position: absolute; left: 50%; bottom: max(30px, calc(env(safe-area-inset-bottom) + 14px)); translate: -50% 0;
+  display: flex; gap: 6px; padding: 7px; border-radius: 22px;
+  background: var(--vidrio); border: 1px solid var(--borde); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -15px rgba(0,0,0,.8);
+}
+.boton-hud {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 58px; padding: 8px 6px; border-radius: 15px;
+  transition: background .3s, transform .3s var(--ease);
+}
+.boton-hud span { font-size: 1.25rem; line-height: 1; }
+.boton-hud small { font-size: .66rem; color: var(--suave); letter-spacing: .03em; }
+.boton-hud:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
+.boton-hud.activo { background: rgba(226, 59, 78, .28); box-shadow: inset 0 0 0 1px rgba(226, 59, 78, .6); }
+#btnCodigo.activo { background: rgba(47, 191, 107, .25); box-shadow: inset 0 0 0 1px rgba(125,255,176,.6); }
+.hud__ayuda { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .66rem; color: rgba(247,244,238,.38); pointer-events: none; }
+
+/* ===================== NARRATIVA ===================== */
+.narrativa { position: fixed; left: 0; right: 0; top: 16%; z-index: 15; display: flex; justify-content: center; padding: 0 22px; pointer-events: none; text-align: center; }
+.frase {
+  max-width: 820px; font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.7rem, 5.4vw, 3.2rem); line-height: 1.15;
+  text-shadow: 0 0 30px rgba(255, 200, 120, .45), 0 2px 18px rgba(0,0,0,.9);
+  opacity: 0; filter: blur(8px); transform: translateY(8px);
+  transition: opacity 1s var(--ease), filter 1s var(--ease), transform 1s var(--ease);
+}
+.frase.visible { opacity: 1; filter: none; transform: none; }
+.frase.codigo { font-family: var(--mono); font-style: normal; font-size: clamp(1rem, 3.4vw, 1.6rem); color: #7dffb0; text-shadow: 0 0 14px rgba(125,255,176,.7); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 520px) {
+  .boton-hud { min-width: 50px; padding: 7px 3px; }
+  .boton-hud span { font-size: 1.15rem; }
+  .hud__abajo { gap: 2px; padding: 5px; }
+  .cuenta { font-size: .74rem; padding: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
